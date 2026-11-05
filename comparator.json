@@ -1,0 +1,22 @@
+{
+  "challenge_module": "BklsChallenge",
+  "solution_module": "BklsSolution",
+  "theorem_names": [
+    "BklsPalomar.theorem1",
+    "BklsPalomar.theorem6",
+    "BklsPalomar.theorem10",
+    "BklsPalomar.corollary12"
+  ],
+  "definition_names": [
+    "Balanced.palette",
+    "Balanced.IsStrong",
+    "BklsPalomar.numPal",
+    "BklsPalomar.cost"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

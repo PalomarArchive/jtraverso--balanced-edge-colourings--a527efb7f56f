@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Balanced edge colourings: Balister–Kostochka–Li–Schelp 2004, Theorems 1, 6, 10(2) and Corollary 12"
+  description: >-
+    A Lean 4 / Mathlib formalization of four results of P. N. Balister, A. V. Kostochka, H. Li and
+    R. H. Schelp, Balanced edge colorings (J. Combin. Theory Ser. B 90, 2004). Edge colourings
+    with k colours are colourings of the line graph with Fin k; the palette of a vertex is the set
+    of colours of its edges; numPal C S counts the vertices with palette S and cost C is the sum of
+    the squares of these counts. theorem1 (Theorem 1): in a k-colouring of least cost, palettes of
+    the same size are used numbers of times differing by at most two. theorem6 (Theorem 6): a
+    proper 3-colouring of the edges (a map Sym2 V → Fin 3 proper at every vertex) can be replaced
+    by a proper 4-colouring in which distinct vertices with the same key see different colour
+    sets, when two distinct vertices with equal key, degree and colour set have degree 3 and no
+    three distinct vertices of degree 3 share a key. theorem10 (Theorem 10, part 2): if
+    3 ≤ k, Δ(G) ≤ k, n_0, n_1, n_2 ≤ 1, n_3, n_4, n_k ≤ 2, n_{k-1} ≤ k + 1 and
+    n_d ≤ (d-4)/(d-3) · min(2 C(k-3, d-3), C(k, d)) - 2 for 5 ≤ d ≤ k - 2 (n_d the number of
+    vertices of degree d), then G has a strong (vertex-distinguishing) edge colouring with k + 1
+    colours. corollary12 (Corollary 12): if Δ(G) ≥ √(2n) + 4 (n vertices), δ(G) ≥ 5 and k is
+    least with n_d ≤ C(k, d) for all d, then G has a strong edge colouring with k + 1 colours and
+    every strong edge colouring uses at least k colours. Four statements.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Balanced edge colorings"
+    authors:
+      - "P. N. Balister"
+      - "A. V. Kostochka"
+      - "Hao Li"
+      - "R. H. Schelp"
+    id: "doi:10.1016/S0095-8956(03)00073-X"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series B 90 (2004), 3–20: Theorem 1, Theorem 6, Theorem 10 (part 2), Corollary 12."
+    relationship: "formalizes"
+    note: >-
+      Theorem 1, Theorem 6, Theorem 10 (part 2) and Corollary 12 are formalized, with Lemmas 2, 3,
+      5, 7, 8, 9 (part 2) and Corollary 4 as intermediate steps. Theorem 10 (part 2) adds k ≥ 3
+      (three colours are used; implied in Corollary 12, where k ≥ 9). Not formalized: part 1 of
+      Lemma 9 and Theorem 10, Corollary 11, and the remarks of Section 5. The proofs follow the
+      article with these changes: Lemma 5 is a kernel-checked table of witnesses (the article
+      checked it by computer); in Lemma 7 the lexicographic maximum is replaced by the maximum of a
+      weighted count of empty squares, an improvement onto an empty square (not treated in the
+      article) is matched with the reverse worsening, and the linear-programming bound is proved
+      by explicit dual weights; in Lemma 8 the minimised quantities are taken in the same order as
+      in the article; the strengthened Vizing theorem used for k = Δ (at most two vertices of
+      maximum degree give class one) is derived from Vizing's adjacency lemma. The formalization is
+      by a different author; the article's authors were not involved.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-04-000016 v2 (jtraverso/plantholt-overfull-criterion @ f890094)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency: line-graph colourings as total partial edge colourings, palettes and
+      strong colourings (Balanced.Bridge), Kempe changes and the swap on (a, b)-paths
+      (Balanced.RSa–RSc). Through it: PALOMAR-2026-11-04-000009 v2 (jtraverso/
+      overfull-critical-graphs @ b85da9a; Vizing's adjacency lemma Overfull.val) and
+      PALOMAR-2026-10-15-000004 (jtraverso/vizing @ 33b2de8; partial edge colourings, Vizing's
+      theorem). No code of these entries is copied.
+
+status:
+  scope: >-
+    Four statements: BKLS 2004 Theorem 1, Theorem 6, Theorem 10 (part 2) and Corollary 12. Not
+    formalized: Lemma 9 (part 1), Theorem 10 (part 1), Corollary 11 and Section 5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Wrote the Lean development (directory Bkls/), the Challenge/Solution pair and the packaging
+        under the author's direction. The linear-programming bound of Lemma 7 and the polynomial
+        inequalities of Corollary 12 were checked first with the certo tool (exact LP duals on
+        instances, a Positivstellensatz certificate for the induction step, nonnegativity on a ray).
+        Checked with a local build, a comparison of the elaborated Challenge and Solution statements
+        and definitions (pp.all), and #print axioms (Lean v4.35.0-rc3, Mathlib
+        c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about two days"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean development is AI-written under the author's direction and mechanically verified: no
+    sorry, axioms limited to propext, Classical.choice and Quot.sound, identical elaborated
+    statements and definitions in the Challenge and the Solution.
+
+fidelity:
+  divergences: >-
+    Edge colourings are colourings of the line graph with colours Fin k; the article's optimal
+    colourings (least Σ n_S²) are the colourings of least cost among all k-colourings of the line
+    graph. In Theorem 6 the colourings are maps Sym2 V → Fin 3 and Sym2 V → Fin 4 proper at every
+    vertex (values off the edges are irrelevant), and the article's relation ~ is equality of a key
+    V → κ. Theorem 10 (part 2) assumes k ≥ 3 in addition to the article's hypotheses. The strong
+    chromatic index in Corollary 12 is expressed by the existence of a strong colouring with k + 1
+    colours and the lower bound k for every strong colouring.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the agent checked
+    the statements and the definitions against the source. No independent human review of the
+    formalization has been performed.
+
+alignment:
+  statements:
+    - {source: "BKLS 2004, Theorem 1", lean: "BklsPalomar.theorem1", module: "BklsChallenge", status: "proved"}
+    - {source: "BKLS 2004, Theorem 6", lean: "BklsPalomar.theorem6", module: "BklsChallenge", status: "proved"}
+    - {source: "BKLS 2004, Theorem 10 (part 2)", lean: "BklsPalomar.theorem10", module: "BklsChallenge", status: "proved"}
+    - {source: "BKLS 2004, Corollary 12", lean: "BklsPalomar.corollary12", module: "BklsChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.
